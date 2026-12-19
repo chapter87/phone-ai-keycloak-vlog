@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>I put an AI agent on a phone and pointed it at a login server</title>
-<meta name="claude:search" content="A hands-on security vlog write-up: Claude Code running on a rooted Android phone drives 20 identity attacks against a throwaway Keycloak server, with live Wazuh detections and honest findings. Readers scroll a narrated article with real phone screenshots of a device-code phishing attack and a results tally. Like a red-team lab walkthrough or an infosec YouTube script.">
+<meta name="claude:search" content="A hands-on security vlog write-up: Claude Code running on a rooted Android phone drives 20 identity attacks against a throwaway Keycloak server, with live Wazuh detections and honest findings. Readers scroll a narrated article with real phone screenshots of a device-code phishing attack, an Okta Verify push-fatigue (MFA bombing) demo, and a results tally. Like a red-team lab walkthrough or an infosec YouTube script.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   :root{
@@ -141,6 +141,20 @@
   <p>The victim tapped Yes on their phone. The attacker now holds their tokens. No password crossed to
   the attacker, and the MFA app never buzzed — because the victim did the approving. That's the whole
   trick of device-code phishing, on real hardware.</p>
+
+  <h2>Second real-phone demo — MFA push-fatigue</h2>
+  <p>Different attack, same phone, and this one goes after the multi-factor itself. The victim uses
+  Okta Verify push — the "tap yes to log in" kind. So I do what a real attacker does once they have the
+  password: trigger the push. Again. And again. Five times.</p>
+  <figure>
+    <div class="shots"><img src="img/05.png" alt="Okta Verify notification stacking 5 push prompts on the real phone, location redacted" style="width:320px"></div>
+    <figcaption>The real A52s: Okta Verify stacking five "Did you just try to sign in?" prompts — the
+    "5" badge is the fatigue. (Approximate location in the text is redacted.)</figcaption>
+  </figure>
+  <div class="term">Okta factor: WAITING &times;5 &nbsp;&rarr;&nbsp; <span class="ok">factorResult: SUCCESS</span> (after the victim tapped "Yes, it's me")</div>
+  <p>The victim taps "Yes, it's me" to make the buzzing stop, and the Okta transaction flips from
+  WAITING to <strong>SUCCESS</strong>. The factor meant to stop a stolen password waved the attacker
+  through — because the human approved it. No code was broken; the weakest link did what it always does.</p>
 
   <h2>The detections</h2>
   <p>Attacks are only half of security; the other half is seeing them. Every CVE in this run lights up

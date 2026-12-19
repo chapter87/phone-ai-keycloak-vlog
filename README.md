@@ -80,6 +80,20 @@ This is the Samsung. The actual victim device. I kick off device-code phishing f
 
 Cut back to the attacker terminal: **tokens captured. The attacker is now the victim.** Their password never travelled to me. The MFA app on that phone never buzzed — because the victim did the approving themselves. That's the whole trick of device-code phishing, and there it is on real hardware.
 
+## Second real-phone demo — MFA push-fatigue
+
+Different attack, same phone, and this one goes after the multi-factor itself. The victim's account
+uses Okta Verify push — the "tap yes to log in" kind. So I do what a real attacker does once they've
+got the password: I trigger the push. Again. And again. Five times.
+
+On the phone, the notifications stack up: "Did you just try to sign in?" — a little "5" counting them.
+That's the fatigue. The bet is simple and it keeps paying off in the real world: eventually a tired,
+distracted human just taps Yes to make the buzzing stop.
+
+So the victim taps "Yes, it's me." And on the server side, the Okta transaction flips from WAITING to
+**SUCCESS**. The factor that was supposed to stop a stolen password just waved the attacker through —
+because the human approved it. No code was broken. The weakest link did exactly what it always does.
+
 ## The detections
 
 Attacks are only half of security. The other half is seeing them. Every CVE in this run lights up my Wazuh SIEM — token exchange, impersonation, password resets, spraying, role-mapping, group reparenting, the algorithm-confusion attempt. Eight live detections, each proven by firing the attack and watching the alert count tick up.
